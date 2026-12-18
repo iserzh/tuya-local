@@ -42,6 +42,22 @@ entities:
         name: current_temperature
         mapping:
           - scale: 10
+            constraint: temperature_sensor
+            conditions:
+              - dps_val: out
+                value_redirect: external_temperature
+      - id: 101
+        type: integer
+        name: external_temperature
+        optional: true
+        hidden: true
+        mapping:
+          - scale: 10
+      - id: 43
+        type: string
+        name: temperature_sensor
+        optional: true
+        hidden: true
       - id: 36
         type: string
         name: hvac_action
